@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ovp="sap.ovp.ui"
+xmlns:template="http://schemas.sap.com/sapui5/extension/sap.ui.core.template/1">
+<Table  id="idFOBlockedCardTable" inset="false" items="{path: 'AIFModel>/Errors'}" 
+itemPress="navigateItem" includeItemInSelection="true"
+class="sapUiSizeCompact" >
+		<columns>
+			<Column />						
+			<Column>
+			<Text	text = "Error Type"/>					
+			</Column>
+			<Column >			
+			<Text	text = "Error Count"  textAlign="Begin" />					
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem visible="{AIFModel>visible}">
+				<cells >				
+				<!-- <core:Icon src="sap-icon://error" color="#FF0000" /> -->
+				 <HBox height="4rem"  width="1rem">
+				<core:Icon src="{AIFModel>icon}" color="{AIFModel>colorbind}" size="1rem"/>
+				</HBox>
+				<!-- <core:Icon src="{= ${AIFModel>Color} === 'Success' ? 'sap-icon://success' : 'sap-icon://error' }"/> -->
+				<!-- <core:Icon src="{= ${AIFModel>Color} === 'Information' ? 'sap-icon://information' : 'sap-icon://success' }"/> -->
+				<!-- <ObjectIdentifier  title="{AIFModel>Text}" />				  -->
+				<HBox height="4rem" alignContent="Start" width="10rem">
+				<Text text="{AIFModel>Text}" class = "errorfont"/>
+				</HBox>
+				<HBox id = "AmtHbox" height="4rem" class ="amtmargin"  width="4rem" justifyContent="End"  >
+				<Text text="{path : 'AIFModel>Count', formatter: '.formatAmount'}" textAlign="End" class = "amtmargin errorfont"  />
+				</HBox>
+	        <!-- <ObjectNumber number="{AIFModel>Count}"/> -->
+				<!-- <ObjectListItem  title="{AIFModel>Text}" type = "Active" number="{AIFModel>Count}" /> -->
+					<!-- <ProgressIndicator class="sapUiSmallMarginBottom" percentValue="{AIFModel>Pecentage}"  state="{AIFModel>Color}"/> -->
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>                        
+</core:FragmentDefinition>

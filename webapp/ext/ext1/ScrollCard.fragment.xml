@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:ovp="sap.ovp.ui"
+xmlns:template="http://schemas.sap.com/sapui5/extension/sap.ui.core.template/1">
+<ScrollContainer id ="scroll5" height="300px" width="100%" vertical="true" horizontal="false">
+<Table  id="idFOAgeing" inset="false" items="{path : 'AIFModel>/rows',key :'CompanyCode' }" 
+itemPress="navigateItem1" includeItemInSelection="true"  class="smallFont sapUiSizeCompact">
+		<columns>
+			<Column >
+            <Text	text = "Company Code" textAlign="Left" />					
+            </Column>						
+			<Column hAlign="End">
+			<Text	text = "0-30"  class = "errorfont" />					
+			</Column>
+			<Column hAlign="End">			
+			<Text	text = "31-60"  class = "errorfont" />					
+			</Column>
+            <Column hAlign="End" >			
+			<Text	text = ">61"  class = "errorfont" />					
+			</Column>
+		</columns>
+
+		<items>
+			<ColumnListItem vAlign="Bottom">
+				<cells>				
+				 <HBox height="1rem" justifyContent="Center">
+				<Text text="{AIFModel>CompanyCode}" />                
+				</HBox>
+				<HBox height="1rem" justifyContent="End" >				
+                <Text text="{path : 'AIFModel>AgeingAmount30', formatter: '.formatAmount'}"  class = " amtmargin"  />
+				<!-- <ObjectNumber number="{AIFModel>AgeingAmount30}" textAlign="Center" emphasized="false"/> -->
+				</HBox>
+				<HBox id = "AmtHbox" height="1rem" justifyContent="End"   >
+				<Text text="{path : 'AIFModel>AgeingAmount60', formatter: '.formatAmount'}"   />
+				</HBox>
+                <HBox id = "AmtHbox2" height="1rem" justifyContent="End"   >
+				<Text text="{path : 'AIFModel>AgeingAmount90', formatter: '.formatAmount'}"    />
+				</HBox>
+				</cells>
+			</ColumnListItem>
+		</items>		
+	</Table>              
+	</ScrollContainer>
+	
+</core:FragmentDefinition>

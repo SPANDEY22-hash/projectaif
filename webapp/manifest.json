@@ -1,0 +1,216 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "projectaif",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "AIF Dashboard",
+    "description": "AIF Dashboard",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:ovp",
+      "version": "1.19.1",
+      "toolsId": "c18f1967-3270-4b12-8e60-e9f4296772b9"
+    },
+    "dataSources": {
+      "BPCFN_ACDOC_ERROR_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='%2FBPCFN%2FACDOC_ERROR_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/BPCFN_ACDOC_ERROR_VAN.xml"
+        }
+      },
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/bpcfn/ACDOC_ERROR/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "BPCFN_ACDOC_ERROR_VAN",
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zaiferr-display": {
+          "semanticObject": "zaiferr",
+          "action": "display",
+          "title": "{{zaiferr-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.38",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ushell": {},
+        "sap.f": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ovp": {},
+        "sap.ui.rta": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "projectaif.i18n.i18n"
+        }
+      },
+      "mainModel": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {},
+      "routes": [],
+      "targets": {}
+    }
+  },
+  "extends": {
+    "extensions": {
+      "sap.ui.controllerExtensions": {
+        "sap.ovp.app.Main": {
+          "controllerName": "projectaif.ext.ext1.ScrollCard"
+        }
+      }
+    },
+    "sap.ui.viewExtensions": {
+      "sap.ovp.app.Main": {
+        "SmartFilterBarGlobalActionExtension": [
+          {
+            "className": "sap.ui.core.Fragment",
+            "fragmentName": "projectaif.ext.ext.CustomCard",
+            "type": "XML"
+          },
+          {
+            "className": "sap.ui.core.Fragment",
+            "fragmentName": "projectaif.ext.ext1.ScrollCard",
+            "type": "XML"
+          }
+        ]
+      }
+    }
+  },
+  "sap.ovp": {
+    "containerLayout": "resizable",
+    "globalFilterModel": "mainModel",
+    "globalFilterEntitySet": "xBPCFNxACDOC_ERR_CDS1",
+    "enableLiveFilter": false,
+    "smartVariantRequired": true,
+    "considerAnalyticalParameters": false,
+    "cards": {
+      "CustomCard": {
+        "template": "projectaif.ext.ext",
+        "model": "mainModel",
+        "settings": {
+          "showBasicSearch": "true",
+          "entitySet": "xBPCFNxACDOC_ERR_CDS1",
+          "title": "AIF Message Key Fields For AC Doc",
+          "subTitle": "Error Count",
+          "sortBy": "interfaceName",
+          "sortOrder": "ascending",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem#DF_Info",
+          "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#Idem1",
+          "dataPointAnnotationPath": "com.sap.vocabularies.UI.v1.DataPoint#DP_error",
+          "selectionAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Idem6",
+          "customParams": "navigateItem",
+          "addODataSelect": false
+        }
+      },
+      "ScrollCard": {
+        "template": "projectaif.ext.ext1",
+        "model": "mainModel",
+        "settings": {
+          "title": "CustomCard",
+          "sortBy": "AgeingAmount30",
+          "sortOrder": "descending",
+          "defaultSpan": {
+            "cols": 3,
+            "rows": 55
+          },
+          "valueSelectionInfo": "Ageing Interfaces",
+          "entitySet": "xBPCFNxACDOC_ERR_CDS1",
+          "annotationPath": "com.sap.vocabularies.UI.v1.LineItem#DF_Amount",
+          "identificationAnnotationPath": "com.sap.vocabularies.UI.v1.Identification#Idem3",
+          "dataPointAnnotationPath": "com.sap.vocabularies.UI.v1.DataPoint#DP_error",
+          "value": "Accounting",
+          "category": "As per Creation Date"
+        }
+      }
+    },
+    "chartSettings": {}
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "analytical"
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "projectaif"
+  }
+}

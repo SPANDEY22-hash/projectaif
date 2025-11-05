@@ -1,0 +1,154 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Communication.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/bpcfn/ACDOC_ERROR/$metadata">
+        <edmx:Include Namespace="cds_xbpcfnxacdoc_error" Alias="SAP"/>
+    </edmx:Reference>
+ <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+            <Annotations Target="SAP.xBPCFNxACDOC_ERR_CDS1Type">
+                <Annotation Term="UI.DataPoint" Qualifier="DP_error">
+                    <Record Type="UI.DataPointType">
+                    <PropertyValue Property="Title" String="Accounting Document"/>	
+                    <PropertyValue Property="Title" String="Accounting Document"/>	
+                    <PropertyValue Property="LongDescription" String=" Ageing for Accounting Document"/>						                                                                     
+                          <PropertyValue Property="Description" String="Ageing In USD based upon Creation Date"/>            
+                    </Record>
+                    
+                    <Record Type="UI.DataPoint">                            
+                            <PropertyValue Property="Label" String="Ageing In USD based upon Creation Date"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+
+                </Annotation>
+                        
+                <Annotation Term="UI.LineItem" Qualifier="DF_Info">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="interfaceName"/>
+                            <PropertyValue Property="Label" String="Interface Name"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                         <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="num_errors"/>
+                            <PropertyValue Property="Label" String="Errors"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="num_aborts"/>
+                            <PropertyValue Property="Label" String="Abort"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="num_warnings"/>
+                            <PropertyValue Property="Label" String="Warnings"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+                        </Record>
+                        <!-- <Record Type="UI.DataFieldForIntentBasedNavigation">
+			            <PropertyValue Property="SemanticObject" String="AIFMessage"/>
+			            <PropertyValue Property="Action" String="startMessageMonitoring"/>
+		                </Record> -->
+                    </Collection>
+                </Annotation>
+                
+                <Annotation Term="UI.Identification" Qualifier = "Idem1">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="interfaceName"/>
+                            <PropertyValue Property="Label" String="InterfaceName"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                          <!-- <Record Type="UI.DataFieldWithUrl">
+            <PropertyValue Property="Url" String="https://usu.launchpad.cfapps.eu10.hana.ondemand.com/site/zsf120#AIFMessage-startMessageMonitoringIntegrationExperts"/>
+            <PropertyValue Property="Value" Path="interfaceName"/>
+        </Record> -->
+        <!-- <Record Type="UI.DataFieldForIntentBasedNavigation">
+        <PropertyValue Property="SemanticObject" String="AIFMessage"/>
+        <PropertyValue Property="Action" String="startMessageMonitoring"/>
+        </Record> -->
+        
+                        <!-- <Record Type="UI.DataFieldForIntentBasedNavigation">
+                            <PropertyValue Property="SemanticObject" String="AIFMessage"/>
+                            <PropertyValue Property="Action" String="startMessageMonitoring"/>         -->
+                            <!-- <PropertyValue Property="RequiresContext" Bool="true"/> -->
+                        <!-- </Record>                  -->
+		<!-- <Record Type="UI.DataFieldForIntentBasedNavigation">
+        <PropertyValue  String="ztestflp" Property="SemanticObject"/>
+            <PropertyValue  String="display" Property="Action" />
+             <PropertyValue Property="RequiresContext" Bool="false"/>
+		</Record> -->
+        
+         
+                    </Collection>
+                </Annotation>
+              <Annotation Term="com.sap.vocabularies.UI.v1.HeaderInfo"  Qualifier = "Idex">
+                    <Record Type="com.sap.vocabularies.UI.v1.HeaderInfoType">
+                        <PropertyValue Property="TypeName" String="Accounting Doc Ageing"/>
+                        <PropertyValue Property="TypeNamePlural" String="Accounting Doc Ageing"/> 
+                        <PropertyValue Property="Description">
+                            <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                                <PropertyValue Property="Label" String="As per Creation Date"/>
+                                <!-- <PropertyValue Property="Value" Path="DynamicSubTitle"/> -->
+                            </Record>
+                        </PropertyValue>
+                        <PropertyValue Property="ImageUrl" String="sap-icon://sales-order"/>
+                    </Record>
+                </Annotation>
+               <Annotation Term="com.sap.vocabularies.UI.v1.LineItem" Qualifier="DF_Amount">
+                    <Collection>
+                       <!-- <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Value" Path="CompanyCode"/>
+                            <PropertyValue Property="Label" String="Company Code"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Value" Path="AgeingAmount30"/>
+                            <PropertyValue Property="Label" String= "1-30"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                     
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Value" Path="AgeingAmount60"/>
+                            <PropertyValue Property="Label" String="31-60"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record>
+                        <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Value" Path="AgeingAmount90"/>
+                            <PropertyValue Property="Label" String= ">=61"/>
+                            <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+                        </Record> -->
+   
+                        
+                       <!-- <Record Type="com.sap.vocabularies.UI.v1.DataField">
+                            <PropertyValue Property="Value" Path="bukrs"/>
+                             <PropertyValue Property="Label" String="Company Code"/> -->
+                             <!-- <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/> --> -->
+                        <!-- </Record>                            --> 
+                        
+                  <Record Type="UI.DataFieldForIntentBasedNavigation">
+        <PropertyValue Property="SemanticObject" String="bpcfn_ageing"/>
+        <PropertyValue Property="Action" String="Display"/>
+        </Record>         
+              <!-- <Record Type="UI.DataFieldWithUrl">
+            <PropertyValue Property="Url">
+                <Apply Function="odata.fillUriTemplate">
+                    <String>#bpcfn_ageing-Display?CompanyCode={CompanyCode}&amp;</String>
+                    <LabeledElement Name="CompanyCode" Path="CompanyCode"/>                                        
+                </Apply>
+            </PropertyValue>            
+            <PropertyValue Property="Value" Path="CompanyCode"/>                        
+        </Record>     -->
+		 
+	</Collection>
+                </Annotation> 
+                </Annotations>
+        </Schema>
+    </edmx:DataServices>
+ </edmx:Edmx>

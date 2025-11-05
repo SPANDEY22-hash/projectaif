@@ -1,0 +1,44 @@
+.stylecolor{
+      color :#FFDF00 !important;      
+}
+.amtmargin{
+      padding-left: 5px;       
+      text-align: right;
+}
+
+
+.amtCount{
+     padding-left :5px;
+     color :#00ff48 ;
+}
+.errorfont{
+      font-weight: bold;
+      font-size: medium;
+}
+.HEADING2{
+      font-weight: bolder !important;
+      font-size: medium !important;
+}
+.AgeHead{
+    padding-left :10px;
+}
+.sapMListTblCell1 {
+
+    border-left: 1px solid #ccc;
+    text-align: end !important;
+
+}
+.smallFont{
+    font-size: smaller;  
+}
+.myCustomCardContent {
+            height: 300px; /* Or a percentage, e.g., 100% */
+            overflow-y: auto; /* Enable vertical scrolling */
+        }
+tr{
+    outline: small solid #ADF802 !important;
+    text-align: justify;
+}
+th{
+      background: #ADF802 !important;
+}

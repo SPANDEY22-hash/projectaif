@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+         xmlns="sap.m"
+         xmlns:core="sap.ui.core"
+         xmlns:ovp="sap.ovp.ui"
+         xmlns:template="http://schemas.sap.com/sapui5/extension/sap.ui.core.template/1" >
+   <Panel style="background-color: #00ff48 !important" id = "panel1" headerText="AIF Ageing Analysis" width="100%"  >
+    <FlexBox class="stylecolor" height="100px" alignItems="End" id = "Fex1">
+    <core:Icon src="sap-icon://my-sales-order" size="5rem" color="#FFBF00"></core:Icon>
+    <!-- <Text text="Ageing Analysis" class = "errorfont AgeHead"></Text> -->
+    <Text text="As per Entry Date (USD)" class = "errorfont AgeHead"></Text>
+	</FlexBox>
+  </Panel>
+</core:FragmentDefinition>
